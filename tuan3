@@ -1,0 +1,55 @@
+#include<iostream>
+using namespace std;
+
+int main() {
+    int menu, loaiXe, h;
+    long donGia = 0, tongTien = 0, thanhTien = 0;
+    cout << "===== MENU TINH PHI GUI XE =====" << endl;
+    cout << "1. Tinh phi" << endl;
+    cout << "0. Thoat" << endl;
+    cout << "Chon chuc nang (0 hoac 1): ";
+    cin >> menu;
+
+    switch (menu) {
+        case 1:
+            cout << "Nhap loai xe (1 = Xe may, 2 = O to): ";
+            cin >> loaiXe;
+
+            switch (loaiXe) {
+                case 1:
+                    donGia = 5000;
+                    break;
+                case 2:
+                    donGia = 15000;
+                    break;
+                default:
+                    cout << "Loai xe khong hop le!" << endl;
+                    return 0;
+            }
+            cout << "Nhap so gio gui xe (1 - 24): ";
+            cin >> h;
+            if (h >= 1 && h <= 24) {
+                tongTien = h * donGia;
+                
+                if (h >= 8) {
+                    thanhTien = tongTien - (tongTien * 10 / 100);
+                    cout << "Tong tien ban dau: " << tongTien << " dong" << endl;
+                    cout << "Ban duoc giam 1/10 phi do gui tu 8 gio tro len." << endl;
+                } else {
+                    thanhTien = tongTien;
+                }
+                
+                cout << "So tien phai thanh toan: " << thanhTien << " dong" << endl;
+            } else {
+                cout << "Loi: So gio h ngoai mien cho phep (phai tu 1 den 24)!" << endl;
+            }
+            break;
+        case 0:
+            cout << "roi khoi Ct!" << endl;
+            break;
+        default:
+            cout << "Loi: Lua chon menu khong hop le!" << endl;
+            break;
+    }
+    return 0;
+}
